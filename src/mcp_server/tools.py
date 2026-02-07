@@ -68,4 +68,8 @@ def extract_wikipedia_article(url: str) -> str:
         raise ValueError(f"An unexpected error occurred: {str(e)}")
     
 if __name__ == "__main__":
-    mcp.run(transport="sse", host="0.0.0.0", port=int(os.getenv("MCP_PORT")))
+    transport = os.getenv("MCP_TRANSPORT", "stdio")
+    if transport == "sse":
+        mcp.run(transport="sse", host="0.0.0.0", port=int(os.getenv("MCP_PORT", "8000")))
+    else:
+        mcp.run(transport="stdio")

@@ -1,11 +1,11 @@
 [project]
-name = "agent-with-mcp-adk"
+name = "iflow-mcp_kahnwong-agent-with-mcp-adk"
 version = "0.1.0"
 readme = "README.md"
 authors = [
     { name = "Karn Wong", email = "karn@karnwong.me" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.120.1",
     "google-adk[a2a]>=1.17.0",
@@ -14,11 +14,14 @@ dependencies = [
     "python-dotenv>=1.2.1",
     "requests>=2.32.5",
     "uvicorn>=0.38.0",
+    "fastmcp>=2.14.5",
+    "beautifulsoup4>=4.14.3",
+    "html2text>=2024.2.26",
 ]
 
-#[project.scripts]
-#agent-with-mcp-adk = "agent_with_mcp_adk:main"
+[project.scripts]
+iflow-mcp-kahnwong-agent-with-mcp-adk = "iflow_mcp_kahnwong_agent_with_mcp_adk.mcp_server.tools:mcp"
 
 [build-system]
-requires = ["uv_build>=0.8.19,<0.9.0"]
-build-backend = "uv_build"
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
